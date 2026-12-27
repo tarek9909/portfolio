@@ -1,7 +1,7 @@
 /* /admin: edit the CV in the database (dev server only). "Apply to site" saves and reloads any open tab of the site. */
 import { createRoot } from "react-dom/client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SCENES, LIMITS, check, sceneFor, sideFor } from "../server/rules.js";
+import { SCENES, LIMITS, check, parseLink, sceneFor, sideFor } from "../server/rules.js";
 import "./admin.css";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -68,7 +68,7 @@ function MoveButtons({ up, down, label }) {
 /** The card as it appears on the site, so changes can be judged before applying. */
 function Preview({ e, cat, no, total, section }) {
   const acc = cat?.color || "#a9c6ff";
-  const chips = [...(e.tags || []), ...(e.links || [])];
+  const chips = [...(e.tags || []), ...(e.links || []).map((l) => parseLink(l).label)];
   return (
     <aside className="preview" style={{ "--acc": acc }} aria-label="Card preview">
       <div className="pv-head"><span>No. {pad(no)} / {pad(total)} · {section?.title}</span><span style={{ color: acc }}>{cat?.name}</span></div>
@@ -174,7 +174,7 @@ function EntryEditor({ e, c, setC, update, remove, issues }) {
             <div className="grid2">
               <Field label="Email"><input id="e-email" type="email" value={e.contact.email} onChange={(x) => set({ contact: { ...e.contact, email: x.target.value } })} /></Field>
               <Field label="Phone"><input id="e-phone" value={e.contact.phone} onChange={(x) => set({ contact: { ...e.contact, phone: x.target.value } })} /></Field>
-              <Field label="Link labels" wide hint="shown as chips"><Chips id="e-links" value={e.links || []} onChange={(links) => set({ links })} placeholder="LinkedIn, GitHub…" /></Field>
+              <Field label="Links" wide hint="label, a space, then the address"><Chips id="e-links" value={e.links || []} onChange={(links) => set({ links })} placeholder="GitHub https://github.com/you" /></Field>
               <button type="button" className="ghost" onClick={() => set({ contact: null, links: [] })}>Remove contact details</button>
             </div>
           ) : <button type="button" className="ghost" onClick={() => set({ contact: { email: "", phone: "" } })}>+ Add contact details</button>}

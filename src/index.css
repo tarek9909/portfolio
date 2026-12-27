@@ -157,6 +157,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offs
 .card>*:nth-child(7){animation-delay:.44s}.card>*:nth-child(8){animation-delay:.5s}
 .card .tag,.card .list li{animation:popIn .5s var(--ease) both;animation-delay:calc(.4s + var(--i,0)*45ms)}
 .tag{transition:border-color .3s,color .3s,background .3s}
+a.tag{text-decoration:none;color:#fff;border-color:rgba(238,241,248,.4)}
+a.tag:focus-visible{outline:2px solid var(--acc,var(--amber));outline-offset:2px}
 .tag:hover{border-color:var(--acc,var(--amber));background:rgba(255,177,94,.06)}
 
 /* Arrival toast */

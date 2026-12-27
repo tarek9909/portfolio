@@ -1161,18 +1161,30 @@ export function createEngine(host, onState, onProgress, onReady, opts={}){
   /* Loop */
   const clock=new T.Clock(); let raf=0, lastEmit=0, lastSt=null, running=true;
   let frameNo=0, slowFor=0, bench=null;
+  function setPR(v){ PR=v; renderer.setPixelRatio(PR); composer.setPixelRatio(PR); const w=W0(),h=H0(); renderer.setSize(w,h); composer.setSize(w,h); }
+  /* Laptops on battery often hold pages to a steady 30 fps however light the frame is. That is not
+     slowness, and dropping resolution or effects gains nothing, so frame times are judged against
+     `pace`: the best this machine is currently allowed. */
+  const FULL=1000/60, HALF=1000/30, atHalf=ms=>Math.abs(ms-HALF)<1.5;
+  let pace=FULL, capTried=false, tuning=true;
+  const median=a=>{ const b=a.slice().sort((x,y)=>x-y); return b.length?b[b.length>>1]:0; };
+  async function sampleFrames(ms,skip){ bench=[]; await new Promise(r=>setTimeout(r,ms)); const b=bench.slice(skip); bench=null; return median(b); }
   function frame(){
     raf=requestAnimationFrame(frame);
     if(!inputOn && (frameNo++)%6) return;
     const rawDt=clock.getDelta(), dt=Math.min(rawDt,0.05), t=clock.elapsedTime, now=performance.now();
     perfMs+=(rawDt*1000-perfMs)*0.05;
     if(bench) bench.push(rawDt*1000);
-    if(now-lastTune>1000&&now-bootAt>3000){ lastTune=now;
+    if(tuning&&now-lastTune>1000&&now-bootAt>3000){ lastTune=now;
+      if(pace>FULL&&perfMs<24){ pace=FULL; capTried=false; }   // the limit is gone (plugged in)
       let next=PR;
-      if(perfMs>24) next=Math.max(QMIN,PR*0.85); else if(perfMs<18&&PR<QMAX) next=Math.min(QMAX,PR*1.08);
-      if(Math.abs(next-PR)>0.02){ PR=next; renderer.setPixelRatio(PR); composer.setPixelRatio(PR); const w=W0(),h=H0(); renderer.setSize(w,h); composer.setSize(w,h); }
+      if(perfMs>pace*1.44) next=Math.max(QMIN,PR*0.85); else if(perfMs<pace*1.08&&PR<QMAX) next=Math.min(QMAX,PR*1.08);
+      // resolution went all the way down and it is still exactly 30 fps: a limit, not load. If that is
+      // wrong, frames go past the new pace and resolution comes down again; it is only tried once.
+      if(PR<=QMIN+0.01&&QMAX>QMIN&&!capTried&&pace===FULL&&atHalf(perfMs)){ capTried=true; pace=HALF; next=QMAX; }
+      if(Math.abs(next-PR)>0.02) setPR(next);
       // already at the lowest resolution and still slow: shed bloom, then the lamp lights, for good
-      slowFor = PR<=QMIN+0.01 && perfMs>26 ? slowFor+1 : 0;
+      slowFor = PR<=QMIN+0.01 && perfMs>pace*1.56 ? slowFor+1 : 0;
       if(slowFor>=3&&!opts.forced){ slowFor=0;
         if(degrade()&&import.meta.env.DEV) console.info("[night-drive] still slow, dropped a feature"); } }
     const prevTheta=theta;
@@ -1354,10 +1366,19 @@ export function createEngine(host, onState, onProgress, onReady, opts={}){
        misleading, so a machine that can't hold ~35 fps sheds the extras now, while the loader still
        hides the shader rebuild. A visitor who chose High keeps it. */
     if(!degraded&&!opts.forced){
-      bench=[]; await new Promise(r=>setTimeout(r,1200));
-      const ms=bench.slice(5).sort((a,b)=>a-b), med=ms.length?ms[ms.length>>1]:0; bench=null;
+      tuning=false;
+      let med=await sampleFrames(1200,5);
       if(disposed) return;
-      if(med>28){ degrade(); degrade(); renderer.compile(scene,camera); perfMs=16; lastTune=performance.now();
+      if(atHalf(med)){   // 30 fps: too much work, or a limit? Draw a tiny picture for a moment and see if it speeds up
+        const full=PR; setPR(0.25); const tiny=await sampleFrames(600,4); if(disposed) return; setPR(full);
+        if(import.meta.env.DEV) console.info(`[night-drive] 30 fps at boot; tiny picture ${tiny.toFixed(1)} ms`);
+        if(atHalf(tiny)){ pace=HALF; capTried=true; med=await sampleFrames(600,4); if(disposed) return; if(atHalf(med)) med=FULL; }
+      }
+      tuning=true; lastTune=performance.now(); perfMs=pace;
+      if(opts.onTooSlow&&med>22){
+        if(import.meta.env.DEV) console.info(`[night-drive] trial ${med.toFixed(1)} ms, rebuilding light`);
+        opts.onTooSlow(); return; }
+      if(med>28){ degrade(); degrade(); renderer.compile(scene,camera); perfMs=pace; lastTune=performance.now();
         if(import.meta.env.DEV) console.info(`[night-drive] boot benchmark ${med.toFixed(1)} ms, running light`); }
     }
     onProgress(1);
@@ -1372,6 +1393,6 @@ export function createEngine(host, onState, onProgress, onReady, opts={}){
         bounds:[drive.x0,drive.z0,drive.x0+drive.W*DRIVE_RES,drive.z0+drive.H*DRIVE_RES] }; })(),
     /** On-screen pedals: press("up"|"down"|"left"|"right", isDown) */
     press:(k,down)=>{ if(!(k in keys)) return; keys[k]=down; if(down) takeWheel(); lastInput=performance.now(); },
-    dispose(){ disposed=true; cancelAnimationFrame(raf); removeEventListener("pointermove",onPM); renderer.domElement.removeEventListener("click",onClick); removeEventListener("wheel",onWheel); removeEventListener("touchstart",onTS); removeEventListener("touchmove",onTM); removeEventListener("touchend",onTE); removeEventListener("touchcancel",onTE); removeEventListener("keydown",onKey); removeEventListener("keyup",onKeyUp); removeEventListener("blur",onBlur); removeEventListener("resize",onResize); wet.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    dispose(){ disposed=true; cancelAnimationFrame(raf); removeEventListener("pointermove",onPM); renderer.domElement.removeEventListener("click",onClick); removeEventListener("wheel",onWheel); removeEventListener("touchstart",onTS); removeEventListener("touchmove",onTM); removeEventListener("touchend",onTE); removeEventListener("touchcancel",onTE); removeEventListener("keydown",onKey); removeEventListener("keyup",onKeyUp); removeEventListener("blur",onBlur); removeEventListener("resize",onResize); wet.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); }
   };
 }

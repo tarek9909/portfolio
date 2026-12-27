@@ -28,6 +28,12 @@ export const LIMITS = { body: 280, groups: 3, groupItems: 6, list: 6, title: 26,
 const HEX = /^#[0-9a-f]{6}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** A link is stored as "Label https://address"; without an address it is only a label. */
+export function parseLink(s) {
+  const m = /^(.*\S)\s+(https?:\/\/\S+)$/i.exec(String(s).trim());
+  return m ? { label: m[1], url: m[2] } : { label: String(s).trim(), url: "" };
+}
+
 /**
  * Checks a whole content document.
  * Returns { errors, warnings }: each an array of { where, msg }, where `where` is
@@ -81,6 +87,10 @@ export function check(c) {
       if (e.contact.email && !EMAIL.test(e.contact.email)) err(w, "That email address doesn't look right.");
       if (!e.contact.email && !e.contact.phone) err(w, "Add an email or a phone number, or remove the contact block.");
     }
+    (e.links || []).forEach((l) => {
+      const { label, url } = parseLink(l);
+      if (/:\/\//.test(label) || (url && !URL.canParse(url))) err(w, `Write the link “${l}” as a label, a space, then its https:// address.`);
+    });
     if ([...(e.tags || []), ...(e.links || [])].length > LIMITS.chips) warn(w, "Chips that don't fit across the billboard are left off it.");
   });
 
@@ -101,7 +111,11 @@ export function toSite(c) {
       if (e.period) it.period = e.period;
       if (e.body) it.body = e.body;
       if (e.tags?.length) it.tags = e.tags;
-      if (e.links?.length) it.links = e.links;
+      if (e.links?.length) {
+        const links = e.links.map(parseLink);
+        it.links = links.map((l) => l.label);
+        it.urls = links.map((l) => l.url);
+      }
       if (e.groups?.length) it.groups = e.groups.map((g) => [g.heading, g.items || []]);
       if (e.list?.length) it.list = e.list;
       if (e.contact && (e.contact.email || e.contact.phone)) it.contact = { email: e.contact.email || "", phone: e.contact.phone || "" };

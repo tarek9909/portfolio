@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { CHOICES, detectQuality, setChoice } from "./quality.js";
+import { CHOICES, detectQuality, rememberSlow, setChoice } from "./quality.js";
 import { DATA, KIND, N, SITE, pad } from "./data.js";
 import { SECTIONS, SECTION_OF, STOPS, END_S } from "./course.js";
 
@@ -198,7 +198,12 @@ function Details({ it }) {
       )}
       {chips && (
         <div className="tags">
-          {chips.map((s, k) => <span className="tag" key={s} style={{ "--i": k }}>{s}</span>)}
+          {chips.map((s, k) => {
+            const url = !it.tags && it.urls?.[k];
+            return url
+              ? <a className="tag" key={s} style={{ "--i": k }} href={url} target="_blank" rel="noopener noreferrer">{s}<span aria-hidden="true"> ↗</span></a>
+              : <span className="tag" key={s} style={{ "--i": k }}>{s}</span>;
+          })}
         </div>
       )}
     </Fragment>
@@ -339,8 +344,19 @@ export default function App() {
     // the engine (and three.js) is its own chunk, so the loader paints before it downloads and parses
     import("./engine.js").then(({ createEngine }) => {
       if (gone) return;
-      e = createEngine(host.current, setSt, setLoad, (t) => { setTier(t); setReady(true); }, { tier: q.tier, forced: q.choice !== "auto", onPick: setBoard });
-      eng.current = e;
+      const progress = (v) => setLoad((p) => Math.max(p, v));   // a restart must not run the loader backwards
+      const start = (opts) => {
+        e = createEngine(host.current, setSt, progress, (t) => { setTier(t); setReady(true); }, { forced: q.choice !== "auto", onPick: setBoard, ...opts });
+        eng.current = e;
+      };
+      // a capable integrated GPU tries High behind the loader; if it can't keep up, build the light scene instead
+      const tooSlow = () => {
+        if (gone) return;
+        rememberSlow(q.gpu);
+        e.dispose(); e = eng.current = null;
+        try { start({ tier: "low" }); } catch (err) { fail(err); }
+      };
+      start({ tier: q.tier, onTooSlow: q.trial ? tooSlow : null });
     }).catch(fail);
     return () => { gone = true; if (e) e.dispose(); };
   }, []);
