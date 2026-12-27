@@ -190,7 +190,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offs
 @keyframes ping{from{opacity:.9;transform:rotate(45deg) scale(1)}to{opacity:0;transform:rotate(45deg) scale(3.2)}}
 .track .fill::after{content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:#fff3e0;box-shadow:0 0 10px 3px var(--amber)}
 .dash{display:flex;align-items:center;gap:16px}
-.minimap{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 70px);z-index:5;background:rgba(5,7,12,.82);border:1px solid var(--line);pointer-events:none}
+.minimap{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 70px);z-index:5;background:rgba(5,7,12,.82);border:1px solid var(--line);pointer-events:none;transition:opacity .6s var(--ease)}
+.app.intro .minimap{opacity:0}   /* the opening screen belongs to the name, not a map */
 @media (max-height:640px){.minimap{display:none}}
 @media (max-width:760px){.minimap{width:112px!important;height:112px!important;top:calc(env(safe-area-inset-top,0px) + 62px)}}
 .mode{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);padding:7px 9px;border:1px solid var(--line);transition:color .3s,border-color .3s}

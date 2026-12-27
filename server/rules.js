@@ -3,9 +3,9 @@
 
 /** The four U-turn set pieces the engine knows how to build. */
 export const SCENES = {
-  neon: "Neon Quarter",
+  neon: "Downtown",
   marina: "The Marina",
-  grid: "The Grid",
+  grid: "Business District",
   luna: "Luna Park",
 };
 

@@ -1,11 +1,11 @@
 {
   "site": {
     "name": "Tarek Aswad",
-    "role": "Full-stack developer",
+    "role": "Java Software Engineer",
     "eyebrow": "Night drive along the corniche",
-    "intro": "Full-stack developer in Lebanon. React, Node.js, Laravel and Flutter, from the API to the screen. Every billboard on this road is a page of my work.",
+    "intro": "Java Software Engineer in Saida, Lebanon. Backend services and REST APIs with Java and Spring Boot, designed, tested and shipped. Every billboard on this road is a page of my work.",
     "pageTitle": "Tarek Aswad Night Drive",
-    "description": "Tarek Aswad, full-stack developer. An interactive night drive through my work."
+    "description": "Tarek Aswad, Java Software Engineer. An interactive night drive through my work."
   },
   "categories": [
     {
@@ -27,10 +27,6 @@
     {
       "name": "Project",
       "color": "#a9c6ff"
-    },
-    {
-      "name": "Research",
-      "color": "#8fd6c0"
     },
     {
       "name": "Toolkit",
@@ -72,15 +68,16 @@
       "section": 0,
       "category": "Driver",
       "title": "Tarek Aswad",
-      "subtitle": "Full-stack developer",
-      "period": "Saidoun, Lebanon",
-      "body": "I build and launch responsive web and mobile apps, from the API and database to the screen in your hand.",
+      "subtitle": "Java Software Engineer",
+      "period": "Saida, Lebanon",
+      "body": "I design, develop, test and maintain backend services and APIs using Java and Spring Boot.",
       "tags": [
-        "React",
-        "Node.js",
-        "Laravel",
-        "Flutter",
-        "Three.js"
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "MySQL",
+        "SQL Server",
+        "MongoDB"
       ],
       "links": [],
       "groups": [],
@@ -91,14 +88,14 @@
       "section": 0,
       "category": "Profile",
       "title": "What I build",
-      "subtitle": "Web and mobile, end to end",
+      "subtitle": "Backend services and APIs",
       "period": "",
-      "body": "Responsive web and mobile applications built with React, Node.js, Laravel and Flutter, with strong skills in API integration, database management and scalable application development.",
+      "body": "Scalable REST APIs, third-party integrations, and relational and NoSQL databases, on a strong Computer Science foundation. Clean, well-tested, well-documented code that turns business requirements into technical solutions.",
       "tags": [
-        "API integration",
-        "Databases",
-        "Responsive UI",
-        "Cross-platform"
+        "REST APIs",
+        "Integrations",
+        "Object-oriented design",
+        "Databases"
       ],
       "links": [],
       "groups": [],
@@ -109,13 +106,15 @@
       "section": 1,
       "category": "Experience",
       "title": "ZinGlow S.A.L",
-      "subtitle": "Full-stack developer",
-      "period": "02/2026 – Present",
-      "body": "Developing and launching websites, management systems and mobile applications, covering API integration, database management, responsive design and cross-platform development.",
+      "subtitle": "Software Engineer (Java / Spring Boot)",
+      "period": "Feb 2025 – Present · Saida",
+      "body": "I design, develop, test and deploy production backend services and REST APIs, including third-party integrations. Every QA fix ships with unit, integration and end-to-end tests, working with product and design in an Agile/Scrum team.",
       "tags": [
-        "Node.js",
-        "React",
-        "Flutter"
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Testing",
+        "Agile/Scrum"
       ],
       "links": [],
       "groups": [],
@@ -125,13 +124,34 @@
     {
       "section": 1,
       "category": "Experience",
-      "title": "IDS",
-      "subtitle": "Laravel intern",
-      "period": "2024 · Beirut",
-      "body": "Developed web applications with the Laravel PHP framework.",
+      "title": "Workforce platform",
+      "subtitle": "Multi-tenant workforce SaaS at ZinGlow",
+      "period": "Feb 2025 – Present",
+      "body": "A multi-tenant workforce management SaaS platform, built single-handedly.",
+      "tags": [],
+      "links": [],
+      "groups": [],
+      "list": [
+        "Attendance, shifts, payroll, hiring, onboarding, assets and approvals",
+        "Live employee GPS tracking, geofenced zones, breach alerts, route replay",
+        "Shift planner, role-based staffing, assignment rules, bulk assignment",
+        "Role-based access control, per-tenant feature toggles, release flags, MFA",
+        "Better performance through request batching, caching and preloading",
+        "Full Arabic (RTL) and English support"
+      ],
+      "contact": null
+    },
+    {
+      "section": 1,
+      "category": "Experience",
+      "title": "Adlouni Stores",
+      "subtitle": "Software Engineer (Freelance)",
+      "period": "Nov 2026 – Dec 2026 · Remote",
+      "body": "Designed and built an end-to-end e-commerce platform: storefront, staff back office and server-side APIs, with checkout, promotions, loyalty and inventory. Integrated an AI assistant to automate back-office tasks and deployed it all to production.",
       "tags": [
-        "Laravel",
-        "PHP"
+        "E-commerce",
+        "Server-side APIs",
+        "AI assistant"
       ],
       "links": [],
       "groups": [],
@@ -143,8 +163,8 @@
       "category": "Education",
       "title": "Rafik Hariri University",
       "subtitle": "B.Sc. in Computer Science",
-      "period": "09/2021 – 06/2024 · Mechref",
-      "body": "Bachelor of Science in Computer Science.",
+      "period": "Sep 2021 – Jun 2024 · Mechref",
+      "body": "Bachelor of Science in Computer Science, Mechref, Lebanon.",
       "tags": [
         "Computer Science"
       ],
@@ -157,14 +177,30 @@
       "section": 2,
       "category": "Project",
       "title": "Vendoor",
-      "subtitle": "White-label commerce SaaS",
+      "subtitle": "SaaS white-label commerce platform",
       "period": "",
-      "body": "A white-label commerce platform that lets businesses launch their own branded mobile apps, dashboards and POS solutions.",
+      "body": "A white-label platform that lets businesses launch branded mobile apps, admin dashboards and POS systems.",
       "tags": [
-        "SaaS",
-        "Mobile apps",
-        "Dashboards",
-        "POS"
+        "React",
+        "Node.js",
+        "MySQL",
+        "Flutter"
+      ],
+      "links": [],
+      "groups": [],
+      "list": [],
+      "contact": null
+    },
+    {
+      "section": 2,
+      "category": "Project",
+      "title": "DFA Visualizer",
+      "subtitle": "Automata minimization and equivalence",
+      "period": "",
+      "body": "DFA minimization and automata equivalence-checking algorithms with interactive visualization.",
+      "tags": [
+        "HTML",
+        "JavaScript"
       ],
       "links": [],
       "groups": [],
@@ -177,59 +213,10 @@
       "title": "Moodify",
       "subtitle": "Captions from emotion",
       "period": "",
-      "body": "Users upload an image and receive automated captions and hashtags based on the emotional content of the picture.",
+      "body": "A web app that generates captions and hashtags from an image's emotional content.",
       "tags": [
-        "Web platform",
-        "Image analysis"
-      ],
-      "links": [],
-      "groups": [],
-      "list": [],
-      "contact": null
-    },
-    {
-      "section": 2,
-      "category": "Project",
-      "title": "DFA Visualizer",
-      "subtitle": "Minimizer and equivalence checker",
-      "period": "",
-      "body": "Minimizes deterministic finite automata, checks whether two automata are equivalent and visualizes the result.",
-      "tags": [
-        "Algorithms",
-        "Automata",
-        "Visualization"
-      ],
-      "links": [],
-      "groups": [],
-      "list": [],
-      "contact": null
-    },
-    {
-      "section": 2,
-      "category": "Project",
-      "title": "Activity Portal",
-      "subtitle": "Activity portal organizer",
-      "period": "",
-      "body": "A website where users discover activities, apply for them and stay engaged with the ones they join.",
-      "tags": [
-        "Web app",
-        "Full-stack"
-      ],
-      "links": [],
-      "groups": [],
-      "list": [],
-      "contact": null
-    },
-    {
-      "section": 2,
-      "category": "Research",
-      "title": "Monster brand study",
-      "subtitle": "Market research",
-      "period": "",
-      "body": "A study of consumer preferences and trends across Monster-branded products: energy drinks, gaming peripherals and entertainment media.",
-      "tags": [
-        "Consumer trends",
-        "Research"
+        "React",
+        "Node.js"
       ],
       "links": [],
       "groups": [],
@@ -239,48 +226,86 @@
     {
       "section": 3,
       "category": "Toolkit",
-      "title": "Skills",
-      "subtitle": "Front end, back end and languages",
+      "title": "Backend skills",
+      "subtitle": "APIs, languages and databases",
       "period": "",
       "body": "",
       "tags": [],
       "links": [],
       "groups": [
         {
-          "heading": "Front end",
+          "heading": "Backend & APIs",
           "items": [
-            "HTML",
-            "CSS",
-            "Tailwind",
-            "JavaScript",
-            "TypeScript",
-            "React.js",
-            "Three.js",
-            "WebGL"
-          ]
-        },
-        {
-          "heading": "Back end",
-          "items": [
-            "Node.js",
-            "Express.js",
-            "PHP",
-            "Laravel",
+            "Java, Spring Boot",
             "RESTful APIs",
-            "MongoDB",
-            "MySQL"
+            "Node.js, Express",
+            "Laravel",
+            ".NET",
+            "WebSockets, JWT"
           ]
         },
         {
           "heading": "Languages",
           "items": [
-            "C",
-            "C++",
-            "C#",
             "Java",
             "SQL",
-            "Python",
-            ".NET"
+            "TypeScript, JavaScript",
+            "C#",
+            "PHP",
+            "Python, Dart"
+          ]
+        },
+        {
+          "heading": "Databases",
+          "items": [
+            "MySQL",
+            "Microsoft SQL Server",
+            "MongoDB",
+            "Prisma ORM"
+          ]
+        }
+      ],
+      "list": [],
+      "contact": null
+    },
+    {
+      "section": 3,
+      "category": "Toolkit",
+      "title": "Engineering skills",
+      "subtitle": "Tooling, practices and frontend",
+      "period": "",
+      "body": "",
+      "tags": [],
+      "links": [],
+      "groups": [
+        {
+          "heading": "Tooling",
+          "items": [
+            "Git",
+            "CI/CD",
+            "Unit, integration testing",
+            "Debugging",
+            "Swagger/OpenAPI",
+            "Technical documentation"
+          ]
+        },
+        {
+          "heading": "Practices",
+          "items": [
+            "Object-oriented design",
+            "Secure coding",
+            "Role-based access control",
+            "Multi-factor auth",
+            "Agile/Scrum sprints",
+            "Backlog management"
+          ]
+        },
+        {
+          "heading": "Frontend",
+          "items": [
+            "React",
+            "Tailwind CSS",
+            "Flutter"
           ]
         }
       ],
@@ -291,19 +316,19 @@
       "section": 3,
       "category": "Certificates",
       "title": "Certificates",
-      "subtitle": "Networks, security and the web",
+      "subtitle": "Security, networks and the web",
       "period": "",
       "body": "",
       "tags": [],
       "links": [],
       "groups": [],
       "list": [
-        "CCNA: Switching, Routing and Wireless Essentials",
+        "ISO/IEC 27001: Information Security Management System (ISMS)",
         "CCNA: Introduction to Networks",
-        "ISO/IEC 27001: Information Security Management",
-        "Web Development Bootcamp, Dr. Angela Yu (2023)",
-        "Codepact Bootcamp: React and Node.js",
-        "AI-assisted coding program, AUB"
+        "CCNA: Switching, Routing, and Wireless Essentials",
+        "AI-Assisted Coding Program (AUB)",
+        "Web Development Bootcamp (Dr. Angela Yu)",
+        "Codepact Bootcamp (React/Node.js)"
       ],
       "contact": null
     },
@@ -311,14 +336,14 @@
       "section": 4,
       "category": "Contact",
       "title": "Let’s build",
-      "subtitle": "Open to full-stack roles and projects",
+      "subtitle": "Java Software Engineer · Saida, Lebanon",
       "period": "",
-      "body": "References available upon request.",
+      "body": "Turning business requirements into technical solutions.",
       "tags": [],
       "links": [
         "LinkedIn",
         "GitHub",
-        "Portfolio"
+        "tarek-aswad.com"
       ],
       "groups": [],
       "list": [],
